@@ -1,0 +1,28 @@
+import CourseList from "@/components/courses/CourseList";
+import CourseTable from "@/components/courses/CourseTable";
+import { SearchCourse } from "@/components/courses/SearchCourse";
+import { ViewMode } from "@/components/ui/ViewMode";
+import type { Course } from "@/types/course.type";
+import type { DisplayMode } from "@/types/display-mode.type";
+
+type CourseContentProps = {
+  courses: Course[];
+  viewMode: DisplayMode;
+};
+
+export default function CourseContent({
+  courses,
+  viewMode,
+}: CourseContentProps) {
+  return (
+    <div className="flex flex-col gap-4">
+      <SearchCourse />
+      <ViewMode viewMode={viewMode} />
+      {viewMode === "list" ? (
+        <CourseList courses={courses} />
+      ) : (
+        <CourseTable courses={courses} />
+      )}
+    </div>
+  );
+}
